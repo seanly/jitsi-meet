@@ -62,7 +62,7 @@ type State = {
     showBrandWatermark: boolean;
 
     /**
-     * Whether or not the show the "powered by Jitsi.org" link.
+     * Whether or not the show the "powered by medicup.cn" link.
      */
     showPoweredBy: boolean;
 };
@@ -201,9 +201,9 @@ class Watermarks extends Component<IProps, State> {
             return (
                 <a
                     className = 'poweredby'
-                    href = 'http://jitsi.org'
+                    href = 'https://www.medicup.cn'
                     target = '_new'>
-                    <span>{ t('poweredby') } jitsi.org</span>
+                    <span>{ t('poweredby') } medicup.cn</span>
                 </a>
             );
         }
