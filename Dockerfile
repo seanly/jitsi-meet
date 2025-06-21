@@ -4,21 +4,15 @@ COPY . /code
 WORKDIR /code
 
 RUN <<EOF
-
 npm install
-
-apt install make automake -y
-
+apt update && apt install make automake -y
 make
-
 EOF
 
 FROM seanly/toolset:ubuntu-22.04-1 AS package
 
-# 避免交互式安装时的提示
 ENV DEBIAN_FRONTEND=noninteractive
 
-# 更新包列表并安装基本工具和 fakeroot
 RUN apt-get update && \
     apt-get upgrade -y && \
     apt-get install -y \
@@ -31,19 +25,35 @@ RUN apt-get update && \
     curl \
     wget \
     python3 \
-    nodejs \
-    npm && \
+    dpkg-dev && \
     apt-get clean && \
     rm -rf /var/lib/apt/lists/*
 
-# 设置工作目录
 WORKDIR /code
 COPY --from=build /code/ /code/
 
+# 验证dpkg-buildpackage是否可用，然后执行构建
 RUN <<EOF
+set -e
+which dpkg-buildpackage || (echo "dpkg-buildpackage not found" && exit 1)
 dpkg-buildpackage -A -rfakeroot -us -uc -tc
 EOF
 
-FROM seanly/scratch
+FROM seanly/scratch AS local
 
 COPY --from=package /jitsi-meet-web_*.deb /dist/
+
+FROM jitsi/web:stable-10314 AS web
+
+COPY --from=package /jitsi-meet-web_*.deb /tmp/dist/
+
+RUN <<EOF
+for deb_file in /tmp/dist/*.deb; do
+    if [ -f "$deb_file" ]; then
+        dpkg -i "$deb_file"
+    fi
+done
+rm -rf /tmp/dist
+
+mv /usr/share/jitsi-meet/interface_config.js /defaults
+EOF
