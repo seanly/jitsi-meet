@@ -49,6 +49,16 @@ body.welcome-page {
             max-width: $welcomePageHeaderTitleMaxWidth;
             opacity: $welcomePageHeaderTextTitleOpacity;
             text-align: $welcomePageHeaderTextAlign;
+
+            &.header-logo-image {
+                height: 2.625rem; // 和原字体大小一致
+                width: auto; // 保持宽高比
+                max-width: $welcomePageHeaderTitleMaxWidth;
+                display: block;
+                margin: 0 auto; // 居中显示
+                margin-bottom: $welcomePageHeaderTextTitleMarginBottom;
+                opacity: $welcomePageHeaderTextTitleOpacity;
+            }
         }
 
         .header-text-subtitle {
