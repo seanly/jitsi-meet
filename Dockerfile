@@ -1,3 +1,5 @@
+
+ARG VERSION=10314
 FROM seanly/toolset:nodejs-v22-1 AS build
 
 COPY . /code
@@ -43,7 +45,7 @@ FROM seanly/scratch AS local
 
 COPY --from=package /jitsi-meet-web_*.deb /dist/
 
-FROM jitsi/web:stable-10314 AS web
+FROM jitsi/web:stable-${VERSION} AS web
 
 COPY --from=package /jitsi-meet-web_*.deb /tmp/dist/
 
@@ -57,3 +59,7 @@ rm -rf /tmp/dist
 
 mv /usr/share/jitsi-meet/interface_config.js /defaults
 EOF
+
+FROM docker.opsbox.dev/jitsi/jicofo:stable-${VERSION} AS jicofo
+FROM docker.opsbox.dev/jitsi/jvb:stable-${VERSION} AS jvb
+FROM docker.opsbox.dev/jitsi/prosody:stable-${VERSION} AS prosody
