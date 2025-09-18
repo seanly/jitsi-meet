@@ -7,6 +7,15 @@ function handle_room_destroy(event)
     local caller = event.caller;
 
     module:log('info', 'Destroying room %s (requested by %s)', room.jid, caller);
+    
+    -- Fire event to notify other modules about room destruction
+    -- This allows the meeting link invalidation plugin to mark the meeting as ended
+    prosody.events.fire_event('room-being-destroyed', {
+        room = room;
+        reason = reason;
+        caller = caller;
+    });
+    
     room:set_persistent(false);
     room:destroy(nil, reason);
 end

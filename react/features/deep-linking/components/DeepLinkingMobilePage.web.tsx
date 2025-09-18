@@ -171,33 +171,17 @@ const DeepLinkingMobilePage: React.FC<WithTranslation> = ({ t }) => {
 
                 <div className = { styles.launchingMeetingLabel }>{ t(`${_TNS}.launchMeetingLabel`) }</div>
                 <div className = ''>{room}</div>
-                <a
-                    { ...onOpenLinkProperties }
-                    className = { styles.joinMeetWrapper }
-                    href = { deepLinkingUrl }
-                    onClick = { onOpenApp }
-                    target = '_top'>
-                    <Button
-                        fullWidth = { true }
-                        label = { t(`${_TNS}.joinInAppNew`) } />
-                </a>
-                <div className = { styles.labelDescription }>{ t(`${_TNS}.noMobileApp`) }</div>
-                <a
-                    { ...onOpenLinkProperties }
-                    className = { styles.linkWrapper }
-                    href = { generateDownloadURL() }
-                    onClick = { onDownloadApp }
-                    target = '_top'>
-                    <div className = { styles.linkLabel }>{ t(`${_TNS}.downloadMobileApp`) }</div>
-                </a>
+                
+                {/* Only show browser join option for mobile */}
                 {isSupportedMobileBrowser() ? (
                     <div className = { styles.supportedBrowserContent }>
-                        <div className = { styles.labelOr }>{ t(`${_TNS}.or`) }</div>
                         <a
-                            className = { styles.linkWrapper }
+                            className = { styles.joinMeetWrapper }
                             onClick = { onLaunchWeb }
                             target = '_top'>
-                            <div className = { styles.linkLabel }>{ t(`${_TNS}.joinInBrowser`) }</div>
+                            <Button
+                                fullWidth = { true }
+                                label = { t(`${_TNS}.joinInBrowser`) } />
                         </a>
                     </div>
                 ) : (
@@ -205,13 +189,6 @@ const DeepLinkingMobilePage: React.FC<WithTranslation> = ({ t }) => {
                         {t(`${_TNS}.unsupportedBrowser`)}
                     </div>
                 )}
-                <div className = { styles.separator } />
-                <DialInSummary
-                    className = 'deep-linking-dial-in'
-                    clickableNumbers = { true }
-                    hideError = { true }
-                    room = { room }
-                    url = { url } />
             </div>
         </div>
     );

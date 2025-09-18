@@ -376,6 +376,11 @@ class WelcomePage extends AbstractWelcomePage<IProps> {
 
         const { fDroidUrl, downloadLink: androidDownloadLink } = android;
 
+        // Hide mobile app download buttons on mobile browsers
+        if (isMobileBrowser()) {
+            return null;
+        }
+
         return (<footer className = 'welcome-footer'>
             <div className = 'welcome-footer-centered'>
                 <div className = 'welcome-footer-padded'>
